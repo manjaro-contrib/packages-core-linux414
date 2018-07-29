@@ -15,9 +15,9 @@ _aufs=20180716
 _bfq=v8r12
 _bfqdate=20171108
 _bfqdate2=20180404
-_sub=58
+_sub=59
 pkgver=${_basekernel}.${_sub}
-pkgrel=2
+pkgrel=1
 arch=('i686' 'x86_64')
 url="http://www.kernel.org/"
 license=('GPL2')
@@ -52,7 +52,6 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0001-synaptics-lenovo-t460p.patch'
         '0002-Bluetooth-btusb-Apply-QCQ_ROME-setup-for-BTUSB_ATH30.patch'
         '0001-iwlwifi-killer-ac-1550.patch'
-        '0001-revert-748144f.patch::https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/patch/fs/cifs?id=748144f35514aef14c4fdef5bcaa0db99cb9367a'
         #"prepatch-${_basekernel}.patch"
         # Zen temperature
         '0001-zen-temp.patch'
@@ -74,7 +73,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0013-bootsplash.patch'
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
-            '6dabc2eb0e17862728cf213c84c0e5f0a5d510c8393307e55e032602a818c473'
+            '8444907cab31f19e555f809b4157c932eb3f44d9768a09cd23ceb41fa25971ac'
             '11861422af1696429c4310c05795ae4e16e7804db46d55e569ddd93397e87bdd'
             '03bcfef52aea8159563d31b1012d6bcfff6b79d216d02b989c0b913612a9be68'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
@@ -96,7 +95,6 @@ sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
             '2fc534377b4059faa3291a93f193f77f44e7a20237d8c4528d8828f48fc94c7f'
             '61abfab9093bdfec4edda3586fd05afe2f488a92ca99cff51c36b359acdcc815'
             '0e0d8f32ef3a62d448c2d570992de862cbe9630f0fd803f83390aba9279e7106'
-            '31ea7a09f2a6d8667e4aefbd7f3a67a1fa89d82818ff525cb02ea9ab059aea70'
             'ee46e4c25b58d1dbd7db963382cf37aeae83dd0b4c13a59bdd11153dc324d8e8'
             'cd463af7193bcf864c42e95d804976a627ac11132886f25e04dfc2471c28bf6c'
             '70cee696fb4204ac7f787cef0742c50637e8bb7f68e2c7bca01aeefff32affc8'
@@ -126,9 +124,6 @@ prepare() {
   # http://git.kernel.org/?p=linux/kernel/git/stable/stable-queue.git
   # enable only if you have "gen-stable-queue-patch.sh" executed before
   #patch -Np1 -i "${srcdir}/prepatch-${_basekernel}.patch"
-
-  # https://forum.manjaro.org/t/53250/18
-  patch -Rp1 -i "${srcdir}/0001-revert-748144f.patch"
 
   # https://bugs.freedesktop.org/show_bug.cgi?id=103497
   patch -Np1 -i ../0001-drm-i915-edp-Only-use-the-alternate-fixed-mode-if-it.patch
