@@ -11,11 +11,11 @@ pkgname=('linux414' 'linux414-headers')
 _kernelname=-MANJARO
 _basekernel=4.14
 _basever=414
-_aufs=20180716
+_aufs=20180730
 _bfq=v8r12
 _bfqdate=20171108
 _bfqdate2=20180404
-_sub=65
+_sub=66
 pkgver=${_basekernel}.${_sub}
 pkgrel=1
 arch=('i686' 'x86_64')
@@ -23,12 +23,12 @@ url="http://www.kernel.org/"
 license=('GPL2')
 makedepends=('xmlto' 'docbook-xsl' 'kmod' 'inetutils' 'bc' 'elfutils' 'git')
 options=('!strip')
-source=(#"https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.xz"
+source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.xz"
         #"https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz"
         #https://github.com/torvalds/linux/archive/v${_basekernel}.tar.gz
         #linux-${_basekernel}${_rc}${_shortgit}-${pkgrel}.tar.gz::https://github.com/torvalds/linux/archive/${_git}.tar.gz
-        #"http://www.kernel.org/pub/linux/kernel/v4.x/patch-${pkgver}.xz"
-        https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/snapshot/linux-${pkgver}.tar.gz
+        "http://www.kernel.org/pub/linux/kernel/v4.x/patch-${pkgver}.xz"
+        #https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/snapshot/linux-${pkgver}.tar.gz
         # the main kernel config files
         'config.x86_64' 'config' 'config.aufs'
         "${pkgbase}.preset" # standard config files for mkinitcpio ramdisk
@@ -72,19 +72,20 @@ source=(#"https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.
         '0012-bootsplash.patch'
         '0013-bootsplash.patch'
 )
-sha256sums=('287a45cae5ce5ba3c48878fbaaa9a2729b889171ec284521a6f7aa1d285b7f5a'
+sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
+            'a1d0940bfae5dfdac6b11020da67b0804eaec2198bcb0c8ec9fc859e83f2813e'
             '9362c200f2f40d1f7b5226af1d36234015dc5412057fddfd16b664edc69f75a4'
             '03bcfef52aea8159563d31b1012d6bcfff6b79d216d02b989c0b913612a9be68'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
             '90831589b7ab43d6fab11bfa3ad788db14ba77ea4dc03d10ee29ad07194691e1'
-            '71617fc38459eda51363fffa78a3b0d2b1703a862bca19dfa2e9a5960f287239'
+            'b8f4f04dce987b1f15621fea38217ae9abf9d72ad9bc0d9eeea408fca32f7954'
             '67456963fcfeae3d0285e0d6889e469d7899a9ab1fe8c75ce2acbc510a6d38a2'
             '71db12e3e71b3d4e96d38df9f6c516ea4f1ff939420e08892e3d929689167ed2'
             '0b02493029ed533b3cc03a4728eac8a54112dd3abb990d697943e3b5390d37c3'
-            '141195c4ed8d2cbd6ee86687929516bb649717c8ebbd6f38010c085ee88cd642'
-            '17db02391a629438494d1a606491463c7291dbe74be225d4d4c90003055736c6'
+            '36ae1a70e928754d104f38ca86b61760a26c8157faf849c480604d5de520bb48'
+            'fc932d02d780544e197f801a21ab2345e62424fc8ce648ff6fe41b7c56ecf209'
             '98fb4b9d4d7fe5957e566186892b10e3b3026450ee56d7bd335b74de3abae43d'
             '9c5a586a53d6becdab560226adea14c1db5e5a0ab8e3ffd75f894827c1b08365'
             '5ac0d9fb774ed038c5537c59836b389bb64bdb50a01f32d0ee8ae03159ca9198'
@@ -112,12 +113,12 @@ sha256sums=('287a45cae5ce5ba3c48878fbaaa9a2729b889171ec284521a6f7aa1d285b7f5a'
 prepare() {
   #mv "${srcdir}/linux-${_git}" "${srcdir}/linux-${_basekernel}"
   #mv "${srcdir}/linux-${_basekernel}-${_rc}" "${srcdir}/linux-${_basekernel}"
-  mv "${srcdir}/linux-${pkgver}" "${srcdir}/linux-${_basekernel}"
+  #mv "${srcdir}/linux-${pkgver}" "${srcdir}/linux-${_basekernel}"
   cd "${srcdir}/linux-${_basekernel}"
 
   # add upstream patch
-  #patch -p1 -i "${srcdir}/patch-${pkgver}"
-  #chmod +x tools/objtool/sync-check.sh # GNU patch doesn't support git-style file mode
+  patch -p1 -i "${srcdir}/patch-${pkgver}"
+  chmod +x tools/objtool/sync-check.sh # GNU patch doesn't support git-style file mode
 
   # add latest fixes from stable queue, if needed
   # http://git.kernel.org/?p=linux/kernel/git/stable/stable-queue.git
