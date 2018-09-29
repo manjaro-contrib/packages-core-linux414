@@ -15,7 +15,7 @@ _aufs=20180730
 _bfq=v8r12
 _bfqdate=20171108
 _bfqdate2=20180404
-_sub=72
+_sub=73
 pkgver=${_basekernel}.${_sub}
 pkgrel=1
 arch=('i686' 'x86_64')
@@ -73,7 +73,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0013-bootsplash.patch'
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
-            '59f711e28af1ba2cbf66c62853f396656fc0cf40e374a3d90b0d24becf76c592'
+            '9b5cb5dc40bdac1082315a2f6bb7c2569798c46cfd2e5cdf718ba1944f56b9e4'
             '9362c200f2f40d1f7b5226af1d36234015dc5412057fddfd16b664edc69f75a4'
             '03bcfef52aea8159563d31b1012d6bcfff6b79d216d02b989c0b913612a9be68'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
@@ -86,7 +86,7 @@ sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
             '0b02493029ed533b3cc03a4728eac8a54112dd3abb990d697943e3b5390d37c3'
             '36ae1a70e928754d104f38ca86b61760a26c8157faf849c480604d5de520bb48'
             'fc932d02d780544e197f801a21ab2345e62424fc8ce648ff6fe41b7c56ecf209'
-            '98fb4b9d4d7fe5957e566186892b10e3b3026450ee56d7bd335b74de3abae43d'
+            '060e47cb9f498f04704a4091a68473dfcc90d8faf310d48ffdb882da19982f45'
             '9c5a586a53d6becdab560226adea14c1db5e5a0ab8e3ffd75f894827c1b08365'
             '5ac0d9fb774ed038c5537c59836b389bb64bdb50a01f32d0ee8ae03159ca9198'
             'f51c1b8709bf9f0e642ebd12d48ee1ac41047902a87cf6a783ca794cfa5142dc'
