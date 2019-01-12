@@ -1,11 +1,11 @@
 SPDX-License-Identifier: GPL-2.0
-aufs4.x-rcN loopback patch
+aufs4.14.73+ loopback patch
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index 5678bf8..ec9c4fb 100644
+index 1d92600..98ce5c6 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
-@@ -626,6 +626,15 @@ static inline void loop_update_dio(struct loop_device *lo)
+@@ -595,6 +595,15 @@ static inline void loop_update_dio(struct loop_device *lo)
  			lo->use_dio);
  }
  
@@ -21,7 +21,7 @@ index 5678bf8..ec9c4fb 100644
  static void loop_reread_partitions(struct loop_device *lo,
  				   struct block_device *bdev)
  {
-@@ -690,6 +699,7 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
+@@ -659,6 +668,7 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
  			  unsigned int arg)
  {
  	struct file	*file, *old_file;
@@ -29,10 +29,10 @@ index 5678bf8..ec9c4fb 100644
  	struct inode	*inode;
  	int		error;
  
-@@ -706,6 +716,12 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
- 	file = fget(arg);
- 	if (!file)
- 		goto out;
+@@ -679,9 +689,16 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
+ 	error = loop_validate_file(file, bdev);
+ 	if (error)
+ 		goto out_putf;
 +	f = loop_real_file(file);
 +	if (f) {
 +		virt_file = file;
@@ -40,17 +40,13 @@ index 5678bf8..ec9c4fb 100644
 +		get_file(file);
 +	}
  
- 	error = loop_validate_file(file, bdev);
- 	if (error)
-@@ -713,6 +729,7 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
- 
  	inode = file->f_mapping->host;
  	old_file = lo->lo_backing_file;
 +	old_virt_file = lo->lo_backing_virt_file;
  
  	error = -EINVAL;
  
-@@ -724,6 +741,7 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
+@@ -693,6 +710,7 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
  	blk_mq_freeze_queue(lo->lo_queue);
  	mapping_set_gfp_mask(old_file->f_mapping, lo->old_gfp_mask);
  	lo->lo_backing_file = file;
@@ -58,7 +54,7 @@ index 5678bf8..ec9c4fb 100644
  	lo->old_gfp_mask = mapping_gfp_mask(file->f_mapping);
  	mapping_set_gfp_mask(file->f_mapping,
  			     lo->old_gfp_mask & ~(__GFP_IO|__GFP_FS));
-@@ -731,12 +749,16 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
+@@ -700,12 +718,16 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
  	blk_mq_unfreeze_queue(lo->lo_queue);
  
  	fput(old_file);
@@ -75,7 +71,7 @@ index 5678bf8..ec9c4fb 100644
   out:
  	return error;
  }
-@@ -924,7 +946,7 @@ static int loop_prepare_queue(struct loop_device *lo)
+@@ -893,7 +915,7 @@ static int loop_prepare_queue(struct loop_device *lo)
  static int loop_set_fd(struct loop_device *lo, fmode_t mode,
  		       struct block_device *bdev, unsigned int arg)
  {
@@ -84,7 +80,7 @@ index 5678bf8..ec9c4fb 100644
  	struct inode	*inode;
  	struct address_space *mapping;
  	int		lo_flags = 0;
-@@ -938,6 +960,12 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
+@@ -907,6 +929,12 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
  	file = fget(arg);
  	if (!file)
  		goto out;
@@ -97,7 +93,7 @@ index 5678bf8..ec9c4fb 100644
  
  	error = -EBUSY;
  	if (lo->lo_state != Lo_unbound)
-@@ -970,6 +998,7 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
+@@ -939,6 +967,7 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
  	lo->lo_device = bdev;
  	lo->lo_flags = lo_flags;
  	lo->lo_backing_file = file;
@@ -105,7 +101,7 @@ index 5678bf8..ec9c4fb 100644
  	lo->transfer = NULL;
  	lo->ioctl = NULL;
  	lo->lo_sizelimit = 0;
-@@ -1003,6 +1032,8 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
+@@ -972,6 +1001,8 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
  
   out_putf:
  	fput(file);
@@ -114,7 +110,7 @@ index 5678bf8..ec9c4fb 100644
   out:
  	/* This is safe: open() is still holding a reference. */
  	module_put(THIS_MODULE);
-@@ -1049,6 +1080,7 @@ loop_init_xfer(struct loop_device *lo, struct loop_func_table *xfer,
+@@ -1018,6 +1049,7 @@ loop_init_xfer(struct loop_device *lo, struct loop_func_table *xfer,
  static int loop_clr_fd(struct loop_device *lo)
  {
  	struct file *filp = lo->lo_backing_file;
@@ -122,7 +118,7 @@ index 5678bf8..ec9c4fb 100644
  	gfp_t gfp = lo->old_gfp_mask;
  	struct block_device *bdev = lo->lo_device;
  
-@@ -1080,6 +1112,7 @@ static int loop_clr_fd(struct loop_device *lo)
+@@ -1049,6 +1081,7 @@ static int loop_clr_fd(struct loop_device *lo)
  	spin_lock_irq(&lo->lo_lock);
  	lo->lo_state = Lo_rundown;
  	lo->lo_backing_file = NULL;
@@ -130,7 +126,7 @@ index 5678bf8..ec9c4fb 100644
  	spin_unlock_irq(&lo->lo_lock);
  
  	loop_release_xfer(lo);
-@@ -1128,6 +1161,8 @@ static int loop_clr_fd(struct loop_device *lo)
+@@ -1096,6 +1129,8 @@ static int loop_clr_fd(struct loop_device *lo)
  	 * bd_mutex which is usually taken before lo_ctl_mutex.
  	 */
  	fput(filp);
@@ -140,7 +136,7 @@ index 5678bf8..ec9c4fb 100644
  }
  
 diff --git a/drivers/block/loop.h b/drivers/block/loop.h
-index 4d42c7a..a4974ee 100644
+index dfc54ce..4a0829d 100644
 --- a/drivers/block/loop.h
 +++ b/drivers/block/loop.h
 @@ -46,7 +46,7 @@ struct loop_device {
@@ -153,10 +149,10 @@ index 4d42c7a..a4974ee 100644
  	void		*key_data; 
  
 diff --git a/fs/aufs/f_op.c b/fs/aufs/f_op.c
-index 7ca7f67..3d4e90d 100644
+index 5309874..1a334cf 100644
 --- a/fs/aufs/f_op.c
 +++ b/fs/aufs/f_op.c
-@@ -358,7 +358,7 @@ static ssize_t aufs_read_iter(struct kiocb *kio, struct iov_iter *iov_iter)
+@@ -359,7 +359,7 @@ static ssize_t aufs_read_iter(struct kiocb *kio, struct iov_iter *iov_iter)
  	if (IS_ERR(h_file))
  		goto out;
  
@@ -166,12 +162,12 @@ index 7ca7f67..3d4e90d 100644
  		if (file->f_mapping != h_file->f_mapping) {
  			file->f_mapping = h_file->f_mapping;
 diff --git a/fs/aufs/loop.c b/fs/aufs/loop.c
-index 2d65b8f..5ed7903 100644
+index 3f3577d..3b44158 100644
 --- a/fs/aufs/loop.c
 +++ b/fs/aufs/loop.c
 @@ -133,3 +133,19 @@ void au_loopback_fin(void)
  		symbol_put(loop_backing_file);
- 	kfree(au_warn_loopback_array);
+ 	au_kfree_try_rcu(au_warn_loopback_array);
  }
 +
 +/* ---------------------------------------------------------------------- */
@@ -215,10 +211,10 @@ index 05d703d..6bb23c8 100644
  
  #endif /* __KERNEL__ */
 diff --git a/fs/aufs/super.c b/fs/aufs/super.c
-index eed37ba..a3a5cd7 100644
+index e405c14..3d9fa3c 100644
 --- a/fs/aufs/super.c
 +++ b/fs/aufs/super.c
-@@ -840,7 +840,10 @@ static const struct super_operations aufs_sop = {
+@@ -841,7 +841,10 @@ static const struct super_operations aufs_sop = {
  	.statfs		= aufs_statfs,
  	.put_super	= aufs_put_super,
  	.sync_fs	= aufs_sync_fs,
@@ -231,10 +227,10 @@ index eed37ba..a3a5cd7 100644
  
  /* ---------------------------------------------------------------------- */
 diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 3a9d5b4..50a30c2 100644
+index a71f1f4..4f1dfa9 100644
 --- a/include/linux/fs.h
 +++ b/include/linux/fs.h
-@@ -1861,6 +1861,10 @@ struct super_operations {
+@@ -1840,6 +1840,10 @@ struct super_operations {
  				  struct shrink_control *);
  	long (*free_cached_objects)(struct super_block *,
  				    struct shrink_control *);

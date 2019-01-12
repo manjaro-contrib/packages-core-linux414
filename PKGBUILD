@@ -11,11 +11,11 @@ pkgname=('linux414' 'linux414-headers')
 _kernelname=-MANJARO
 _basekernel=4.14
 _basever=414
-_aufs=20180730
+_aufs=20181217
 _bfq=v8r12
 _bfqdate=20171108
 _bfqdate2=20180404
-_sub=90
+_sub=92
 pkgver=${_basekernel}.${_sub}
 pkgrel=1
 arch=('i686' 'x86_64')
@@ -34,7 +34,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         "${pkgbase}.preset" # standard config files for mkinitcpio ramdisk
         '60-linux.hook'     # pacman hook for depmod
         '90-linux.hook'     # pacman hook for initramfs regeneration
-        "aufs4.14-${_aufs}.patch.bz2"
+        "aufs4.14.73+-${_aufs}.patch.bz2"
         'aufs4-base.patch'
         'aufs4-kbuild.patch'
         'aufs4-loopback.patch'
@@ -72,21 +72,21 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0013-bootsplash.patch'
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
-            '584c86a4b54e12a920fc40fd48f9249cb2b68023d6e6827351fd534e1c450395'
+            'f9ed7d7dafa381802ff7617122f4eafea3d78bcb235b99c8945a4fbdbf4edac6'
             '9362c200f2f40d1f7b5226af1d36234015dc5412057fddfd16b664edc69f75a4'
             '897a6dde24820c2c3c8947f342bd50c3b8a50957784865b9d729939f6623f946'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
             '90831589b7ab43d6fab11bfa3ad788db14ba77ea4dc03d10ee29ad07194691e1'
-            'b8f4f04dce987b1f15621fea38217ae9abf9d72ad9bc0d9eeea408fca32f7954'
-            '67456963fcfeae3d0285e0d6889e469d7899a9ab1fe8c75ce2acbc510a6d38a2'
-            '71db12e3e71b3d4e96d38df9f6c516ea4f1ff939420e08892e3d929689167ed2'
-            '0b02493029ed533b3cc03a4728eac8a54112dd3abb990d697943e3b5390d37c3'
-            '36ae1a70e928754d104f38ca86b61760a26c8157faf849c480604d5de520bb48'
-            'fc932d02d780544e197f801a21ab2345e62424fc8ce648ff6fe41b7c56ecf209'
-            '060e47cb9f498f04704a4091a68473dfcc90d8faf310d48ffdb882da19982f45'
-            '9c5a586a53d6becdab560226adea14c1db5e5a0ab8e3ffd75f894827c1b08365'
+            '9ef43df59117b9e2e45fceececcc0c1ddf38a742a5773a684a9ba4951cdb65f0'
+            'd1420173cd32584b9399fb0cc4d870b64a3d9dd46ad1447469c254a9da6fd376'
+            '851a4ffe6d86fadfe8285955e0f834495f62bf1e317db08dfe3db0245bafb08b'
+            '86ed6ce8f361fee4afa56612f5bc363246630410b3e6a21fa69542d904dd71ce'
+            'fc653f801f18f4a75d32e8331d7d87ab763ba15284484475127ca5485f83ed74'
+            'cc6c0332621005f0a1a5d2027cf6fafa10d0ea8937c020b9bd15d56ac554847e'
+            'b19a17fdd4e92167f037ffabd678b02f8c194c1b06b250581bb3027815c7307d'
+            '06542d4fd43cbc97b970d68661125bd75c85cfcc5856fcec457bc9a113430194'
             '5ac0d9fb774ed038c5537c59836b389bb64bdb50a01f32d0ee8ae03159ca9198'
             'f51c1b8709bf9f0e642ebd12d48ee1ac41047902a87cf6a783ca794cfa5142dc'
             '37b86ca3de148a34258e3176dbf41488d9dbd19e93adbd22a062b3c41332ce85'
@@ -154,7 +154,7 @@ prepare() {
   git apply -p1 < "${srcdir}/0013-bootsplash.patch"
 
   # add aufs4 support
-  patch -Np1 -i "${srcdir}/aufs4.14-${_aufs}.patch"
+  patch -Np1 -i "${srcdir}/aufs4.14.73+-${_aufs}.patch"
   patch -Np1 -i "${srcdir}/aufs4-base.patch"
   patch -Np1 -i "${srcdir}/aufs4-kbuild.patch"
   patch -Np1 -i "${srcdir}/aufs4-loopback.patch"
