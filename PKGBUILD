@@ -14,7 +14,7 @@ _aufs=20190311
 _bfq=v8r12
 _bfqdate=20171108
 _bfqdate2=20180404
-_sub=122
+_sub=123
 pkgver=${_basekernel}.${_sub}
 pkgrel=1
 arch=('i686' 'x86_64')
@@ -71,7 +71,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0013-bootsplash.patch'
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
-            'bb150795d2912f2f759d17f74e62940e71fcc159505231be7845a96c6eba2e18'
+            '782f2e2670b68986731b42f33a3d19b07feba5ccec2c6e67845ab7cec092b932'
             '504e8ebfb5692b13ed52a6f0a92e7a702c7926cc493279fa3ed83d2e37995b86'
             '4480634eb4bd5f371de6d1eb85d9ce0270d266f494fb451a0843318c82fe9b7e'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
