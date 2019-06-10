@@ -15,7 +15,9 @@ _bfq=v8r12
 _bfqdate=20171108
 _bfqdate2=20180404
 _sub=124
-pkgver=${_basekernel}.${_sub}
+_rc=125-rc1
+#pkgver=${_basekernel}.${_sub}
+pkgver=${_basekernel}.125
 pkgrel=1
 arch=('i686' 'x86_64')
 url="http://www.kernel.org/"
@@ -26,7 +28,9 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         #"https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz"
         #https://github.com/torvalds/linux/archive/v${_basekernel}.tar.gz
         #linux-${_basekernel}${_rc}${_shortgit}-${pkgrel}.tar.gz::https://github.com/torvalds/linux/archive/${_git}.tar.gz
-        "http://www.kernel.org/pub/linux/kernel/v4.x/patch-${pkgver}.xz"
+        #"http://www.kernel.org/pub/linux/kernel/v4.x/patch-${pkgver}.xz"
+        "http://www.kernel.org/pub/linux/kernel/v4.x/patch-${_basekernel}.${_sub}.xz"
+        "http://www.kernel.org/pub/linux/kernel/v4.x/stable-review/patch-${_basekernel}.${_rc}.xz"
         #https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/snapshot/linux-${pkgver}.tar.gz
         # the main kernel config files
         'config.x86_64' 'config' 'config.aufs'
@@ -72,7 +76,8 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
             '614ca36697c6fdaaf805dfd4e4cf26406d6734a22429b9f825b4e40b96881e08'
-            '504e8ebfb5692b13ed52a6f0a92e7a702c7926cc493279fa3ed83d2e37995b86'
+            'bffadb9cca1509b66105262b1e6485e1e30eb2f4c6da7e663d70f80c84bf40e4'
+            'bd4fcff26a7afe9f90a7d4f5de9d6078a55fe091d1dc75a9e2ebbc5de663599b'
             '4480634eb4bd5f371de6d1eb85d9ce0270d266f494fb451a0843318c82fe9b7e'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
@@ -114,7 +119,9 @@ prepare() {
   cd "${srcdir}/linux-${_basekernel}"
 
   # add upstream patch
-  patch -p1 -i "${srcdir}/patch-${pkgver}"
+  #patch -p1 -i "${srcdir}/patch-${pkgver}"
+  patch -p1 -i "${srcdir}/patch-${_basekernel}.${_sub}"
+  patch -p1 -i "${srcdir}/patch-${_basekernel}.${_rc}"
   chmod +x tools/objtool/sync-check.sh # GNU patch doesn't support git-style file mode
 
   # add latest fixes from stable queue, if needed
@@ -164,9 +171,10 @@ prepare() {
 
   # add BFQ scheduler
   msg "Fix naming schema in BFQ-MQ patch"
-  sed -i -e "s|SUBLEVEL = 0|SUBLEVEL = ${_sub}|g" \
-      -i -e "s|EXTRAVERSION = -rc8|EXTRAVERSION =|g" \
-      -i -e "s|EXTRAVERSION = -rc8-bfq-mq|EXTRAVERSION =|g" \
+  #sed -i -e "s|SUBLEVEL = 0|SUBLEVEL = ${_sub}|g" \
+  #    -i -e "s|EXTRAVERSION = -rc8|EXTRAVERSION =|1" \
+  sed -i -e "s|SUBLEVEL = 0|SUBLEVEL = $(echo ${_rc} | cut -d "-" -f1)|g" \
+      -i -e "s|EXTRAVERSION = -rc8|EXTRAVERSION = -$(echo ${_rc} | cut -d "-" -f2)|1" \
       -i -e "s|NAME = Fearless Coyote|NAME = Petit Gorille|g" \
       "${srcdir}/0001-BFQ-${_bfq}-${_bfqdate}.patch"
   #"${srcdir}/0001-BFQ-${_bfq}-v${pkgver}.patch"
