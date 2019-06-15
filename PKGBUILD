@@ -10,14 +10,14 @@ pkgname=('linux414' 'linux414-headers')
 _kernelname=-MANJARO
 _basekernel=4.14
 _basever=414
-_aufs=20190311
+_aufs=20190610
 _bfq=v8r12
 _bfqdate=20171108
 _bfqdate2=20180404
-_sub=124
-_rc=125-rc1
-#pkgver=${_basekernel}.${_sub}
-pkgver=${_basekernel}.125
+_sub=126
+_rc=
+pkgver=${_basekernel}.${_sub}
+#pkgver=${_basekernel}.125
 pkgrel=1
 arch=('i686' 'x86_64')
 url="http://www.kernel.org/"
@@ -28,16 +28,16 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         #"https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz"
         #https://github.com/torvalds/linux/archive/v${_basekernel}.tar.gz
         #linux-${_basekernel}${_rc}${_shortgit}-${pkgrel}.tar.gz::https://github.com/torvalds/linux/archive/${_git}.tar.gz
-        #"http://www.kernel.org/pub/linux/kernel/v4.x/patch-${pkgver}.xz"
-        "http://www.kernel.org/pub/linux/kernel/v4.x/patch-${_basekernel}.${_sub}.xz"
-        "http://www.kernel.org/pub/linux/kernel/v4.x/stable-review/patch-${_basekernel}.${_rc}.xz"
+        "http://www.kernel.org/pub/linux/kernel/v4.x/patch-${pkgver}.xz"
+        #"http://www.kernel.org/pub/linux/kernel/v4.x/patch-${_basekernel}.${_sub}.xz"
+        #"http://www.kernel.org/pub/linux/kernel/v4.x/stable-review/patch-${_basekernel}.${_rc}.xz"
         #https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/snapshot/linux-${pkgver}.tar.gz
         # the main kernel config files
         'config.x86_64' 'config' 'config.aufs'
         "${pkgbase}.preset" # standard config files for mkinitcpio ramdisk
         '60-linux.hook'     # pacman hook for depmod
         '90-linux.hook'     # pacman hook for initramfs regeneration
-        "aufs4.14.73+-${_aufs}.patch.bz2"
+        "aufs4.14.73+-${_aufs}.patch"
         'aufs4-base.patch'
         'aufs4-kbuild.patch'
         'aufs4-loopback.patch'
@@ -75,20 +75,19 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0013-bootsplash.patch'
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
-            '614ca36697c6fdaaf805dfd4e4cf26406d6734a22429b9f825b4e40b96881e08'
-            'bffadb9cca1509b66105262b1e6485e1e30eb2f4c6da7e663d70f80c84bf40e4'
+            '35fef48654a9b57a9605e16ef2ea073512ac8b4b2c81289824046f8128f2ed71'
             'bd4fcff26a7afe9f90a7d4f5de9d6078a55fe091d1dc75a9e2ebbc5de663599b'
             '4480634eb4bd5f371de6d1eb85d9ce0270d266f494fb451a0843318c82fe9b7e'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
             '90831589b7ab43d6fab11bfa3ad788db14ba77ea4dc03d10ee29ad07194691e1'
-            'dbe17cebe7f3734cdfbb4d1e9031193e84ed85eb4925472c94950a8887fa40b4'
+            '12674f4e404646314a49b5b7a80ee1170d499052928c668c794949d97f2d342c'
             'c0cb00f9cffa6eb195431d728c6f58c4b331e676c4edb52a965f64481277f99b'
             '3bfefe82b086d790a4f376356a9cddbec7a6aa998fab07bb46e708d2f80fb57a'
-            '040fb01fd75ad95ea34026bc63eeaf16c0ff865e908f6993cb507f7feb1124dc'
+            '55921e1a3f27e042d9e6e8e2b795ca2cc227a310a12f7829e8ccd543fc1774c0'
             'f4238f5444258cbe88daa2712a57c18f394f36efd58536ccfe62865fd4998433'
-            'f9cbb891e9f1ce6f0283ff6c86f6f678ed4a3577a217c6023aea7cbca8a1f83e'
+            'ae9f609df74c09b42705f16dafd767121d595ba1c961051d30790912e6b19887'
             '26b49e4f39562f11d5412c80e595850c37184c6ee689462f6a766d6ad29c107e'
             '9b1f9fb9231af1d29214daa428a28eba3036d7543b5f7387d59fd6ec188c92f5'
             '5ac0d9fb774ed038c5537c59836b389bb64bdb50a01f32d0ee8ae03159ca9198'
@@ -119,9 +118,9 @@ prepare() {
   cd "${srcdir}/linux-${_basekernel}"
 
   # add upstream patch
-  #patch -p1 -i "${srcdir}/patch-${pkgver}"
-  patch -p1 -i "${srcdir}/patch-${_basekernel}.${_sub}"
-  patch -p1 -i "${srcdir}/patch-${_basekernel}.${_rc}"
+  patch -p1 -i "${srcdir}/patch-${pkgver}"
+  #patch -p1 -i "${srcdir}/patch-${_basekernel}.${_sub}"
+  #patch -p1 -i "${srcdir}/patch-${_basekernel}.${_rc}"
   chmod +x tools/objtool/sync-check.sh # GNU patch doesn't support git-style file mode
 
   # add latest fixes from stable queue, if needed
