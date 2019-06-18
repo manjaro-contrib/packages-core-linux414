@@ -14,7 +14,7 @@ _aufs=20190610
 _bfq=v8r12
 _bfqdate=20171108
 _bfqdate2=20180404
-_sub=126
+_sub=127
 _rc=
 pkgver=${_basekernel}.${_sub}
 #pkgver=${_basekernel}.125
@@ -75,7 +75,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0013-bootsplash.patch'
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
-            '35fef48654a9b57a9605e16ef2ea073512ac8b4b2c81289824046f8128f2ed71'
+            'ffa6ae1aba97b635219a49809722255beedb455efb7e759da42ef485cf0804f1'
             'bd4fcff26a7afe9f90a7d4f5de9d6078a55fe091d1dc75a9e2ebbc5de663599b'
             '4480634eb4bd5f371de6d1eb85d9ce0270d266f494fb451a0843318c82fe9b7e'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
@@ -170,10 +170,10 @@ prepare() {
 
   # add BFQ scheduler
   msg "Fix naming schema in BFQ-MQ patch"
-  #sed -i -e "s|SUBLEVEL = 0|SUBLEVEL = ${_sub}|g" \
-  #    -i -e "s|EXTRAVERSION = -rc8|EXTRAVERSION =|1" \
-  sed -i -e "s|SUBLEVEL = 0|SUBLEVEL = $(echo ${_rc} | cut -d "-" -f1)|g" \
-      -i -e "s|EXTRAVERSION = -rc8|EXTRAVERSION = -$(echo ${_rc} | cut -d "-" -f2)|1" \
+#  sed -i -e "s|SUBLEVEL = 0|SUBLEVEL = $(echo ${_rc} | cut -d "-" -f1)|g" \
+#      -i -e "s|EXTRAVERSION = -rc8|EXTRAVERSION = -$(echo ${_rc} | cut -d "-" -f2)|1" \
+  sed -i -e "s|SUBLEVEL = 0|SUBLEVEL = ${_sub}|g" \
+      -i -e "s|EXTRAVERSION = -rc8|EXTRAVERSION =|1" \
       -i -e "s|NAME = Fearless Coyote|NAME = Petit Gorille|g" \
       "${srcdir}/0001-BFQ-${_bfq}-${_bfqdate}.patch"
   #"${srcdir}/0001-BFQ-${_bfq}-v${pkgver}.patch"
