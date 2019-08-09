@@ -164,7 +164,7 @@ prepare() {
 
   # add BFQ scheduler
   msg "Fix naming schema in BFQ-MQ patch"
-  sed -i -e "s/SUBLEVEL = 0/SUBLEVEL = $(echo ${pkgver} | cut -d. -f2)/g" \
+  sed -i -e "s/SUBLEVEL = 0/SUBLEVEL = $(echo ${pkgver} | cut -d. -f3)/g" \
       -i -e "s|EXTRAVERSION = -rc8|EXTRAVERSION =|1" \
       -i -e "s|NAME = Fearless Coyote|NAME = Petit Gorille|g" \
       "${srcdir}/0001-BFQ-${_bfq}-${_bfqdate}.patch"
