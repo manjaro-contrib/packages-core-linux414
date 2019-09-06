@@ -10,11 +10,11 @@ pkgname=('linux414' 'linux414-headers')
 _kernelname=-MANJARO
 _basekernel=4.14
 _basever=414
-_aufs=20190610
+_aufs=20190902
 _bfq=v8r12
 _bfqdate=20171108
 _bfqdate2=20180404
-pkgver=4.14.141
+pkgver=4.14.142
 pkgrel=1
 arch=('i686' 'x86_64')
 url="http://www.kernel.org/"
@@ -67,14 +67,14 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0013-bootsplash.patch'
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
-            'ca5665639551771659d9423f9eff974f01a85626489a9cf7f18979e9956ce643'
+            '142f74ca706b3853f211c921e71abc8ef06958a0d5eaf7b0a2f6c422aeec897b'
             '4a62de6a6030f3c3bec441b82b8d658a95e849ed18847c0a8eebe758c3aaa40a'
             '4480634eb4bd5f371de6d1eb85d9ce0270d266f494fb451a0843318c82fe9b7e'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
             '90831589b7ab43d6fab11bfa3ad788db14ba77ea4dc03d10ee29ad07194691e1'
-            '12674f4e404646314a49b5b7a80ee1170d499052928c668c794949d97f2d342c'
+            'b2edb99103b054867ad7512e6b9fcb607aeda9888b357884386397d00980bc71'
             'c0cb00f9cffa6eb195431d728c6f58c4b331e676c4edb52a965f64481277f99b'
             '3bfefe82b086d790a4f376356a9cddbec7a6aa998fab07bb46e708d2f80fb57a'
             '55921e1a3f27e042d9e6e8e2b795ca2cc227a310a12f7829e8ccd543fc1774c0'
