@@ -14,7 +14,7 @@ _aufs=20190902
 _bfq=v8r12
 _bfqdate=20171108
 _bfqdate2=20180404
-pkgver=4.14.143
+pkgver=4.14.144
 pkgrel=1
 arch=('i686' 'x86_64')
 url="http://www.kernel.org/"
@@ -67,7 +67,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0013-bootsplash.patch'
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
-            '98acc68c0581ea8177a7e70c7f77e2786d67d11c9046e090a468c3daf21369a5'
+            '11c977f17fb257f2582b70abe261d1c8dcecd4968a64cce7a6d797cb1201ce91'
             '4a62de6a6030f3c3bec441b82b8d658a95e849ed18847c0a8eebe758c3aaa40a'
             '4480634eb4bd5f371de6d1eb85d9ce0270d266f494fb451a0843318c82fe9b7e'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
