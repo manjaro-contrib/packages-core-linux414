@@ -10,11 +10,11 @@ pkgname=('linux414' 'linux414-headers')
 _kernelname=-MANJARO
 _basekernel=4.14
 _basever=414
-_aufs=20190902
+_aufs=20190902 # last version
 _bfq=v8r12
 _bfqdate=20171108
 _bfqdate2=20180404
-pkgver=4.14.149
+pkgver=4.14.158
 pkgrel=1
 arch=('i686' 'x86_64')
 url="http://www.kernel.org/"
@@ -25,9 +25,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         "http://www.kernel.org/pub/linux/kernel/v4.x/patch-${pkgver}.xz"
         # the main kernel config files
         'config.x86_64' 'config' 'config.aufs'
-        "${pkgbase}.preset" # standard config files for mkinitcpio ramdisk
-        '60-linux.hook'     # pacman hook for depmod
-        '90-linux.hook'     # pacman hook for initramfs regeneration
+        # AUFS Patches
         "aufs4.14.73+-${_aufs}.patch"
         'aufs4-base.patch'
         'aufs4-kbuild.patch'
@@ -67,13 +65,10 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0013-bootsplash.patch'
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
-            '2198ea1a74879581f51c8789b3f4e841aa41dde556cbb2ae867d91dc2e0721e5'
-            '4a62de6a6030f3c3bec441b82b8d658a95e849ed18847c0a8eebe758c3aaa40a'
+            'd2aca7884fea41915d72c627df196e635f51c1aa16d24f5e17f257683cb07571'
+            '72722d0ecb4f420a4c2de50e25db56150121df2631f53b97acf0674a37553d1a'
             '4480634eb4bd5f371de6d1eb85d9ce0270d266f494fb451a0843318c82fe9b7e'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
-            '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
-            'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
-            '90831589b7ab43d6fab11bfa3ad788db14ba77ea4dc03d10ee29ad07194691e1'
             'b2edb99103b054867ad7512e6b9fcb607aeda9888b357884386397d00980bc71'
             'c0cb00f9cffa6eb195431d728c6f58c4b331e676c4edb52a965f64481277f99b'
             '3bfefe82b086d790a4f376356a9cddbec7a6aa998fab07bb46e708d2f80fb57a'
@@ -214,11 +209,10 @@ build() {
 
 package_linux414() {
   pkgdesc="The ${pkgbase/linux/Linux} kernel and modules"
-  depends=('coreutils' 'linux-firmware' 'kmod' 'mkinitcpio>=0.7')
+  depends=('coreutils' 'linux-firmware' 'kmod' 'mkinitcpio>=27')
   optdepends=('crda: to set the correct wireless channels of your country')
   provides=("linux=${pkgver}")
   backup=("etc/mkinitcpio.d/${pkgbase}.preset")
-  install=${pkgname}.install
 
   cd "${srcdir}/linux-${_basekernel}"
 
@@ -230,6 +224,14 @@ package_linux414() {
   mkdir -p "${pkgdir}"/{boot,usr/lib/modules}
   make LOCALVERSION= INSTALL_MOD_PATH="${pkgdir}/usr" modules_install
   cp arch/$KARCH/boot/bzImage "${pkgdir}/boot/vmlinuz-${_basekernel}-${CARCH}"
+
+  # systemd expects to find the kernel here to allow hibernation
+  # https://github.com/systemd/systemd/commit/edda44605f06a41fb86b7ab8128dcf99161d2344
+  cp arch/$KARCH/boot/bzImage "${pkgdir}/usr/lib/modules/${_kernver}/vmlinuz"
+
+  # Used by mkinitcpio to name the kernel
+  echo "${pkgbase}" | install -Dm644 /dev/stdin "${pkgdir}/usr/lib/modules/${_kernver}/pkgbase"
+  echo "${_basekernel}-${CARCH}" | install -Dm644 /dev/stdin "${pkgdir}/usr/lib/modules/${_kernver}/kernelbase"
 
   # add kernel version
   if [ "${CARCH}" = "x86_64" ]; then
@@ -254,29 +256,6 @@ package_linux414() {
 
   # add vmlinux
   install -Dt "${pkgdir}/usr/lib/modules/${_kernver}/build" -m644 vmlinux
-
-  # sed expression for following substitutions
-  local _subst="
-    s|%PKGBASE%|${pkgbase}|g
-    s|%BASEKERNEL%|${_basekernel}|g
-    s|%ARCH%|${CARCH}|g
-    s|%KERNVER%|${_kernver}|g
-    s|%EXTRAMODULES%|${_extramodules}|g
-  "
-
-  # hack to allow specifying an initially nonexisting install file
-  sed "${_subst}" "${startdir}/${install}" > "${startdir}/${install}.pkg"
-  true && install=${install}.pkg
-
-  # install mkinitcpio preset file
-  sed "${_subst}" ${srcdir}/linux414.preset |
-    install -Dm644 /dev/stdin "${pkgdir}/etc/mkinitcpio.d/${pkgbase}.preset"
-
-  # install pacman hooks
-  sed "${_subst}" ${srcdir}/60-linux.hook |
-    install -Dm644 /dev/stdin "${pkgdir}/usr/share/libalpm/hooks/60-${pkgbase}.hook"
-  sed "${_subst}" ${srcdir}/90-linux.hook |
-    install -Dm644 /dev/stdin "${pkgdir}/usr/share/libalpm/hooks/90-${pkgbase}.hook"
 }
 
 package_linux414-headers() {
