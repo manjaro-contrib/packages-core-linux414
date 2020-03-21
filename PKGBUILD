@@ -14,8 +14,8 @@ _aufs=20190902 # last version
 _bfq=v8r12
 _bfqdate=20171108
 _bfqdate2=20180404
-pkgver=4.14.173
-pkgrel=2
+pkgver=4.14.174
+pkgrel=1
 arch=('i686' 'x86_64')
 url="http://www.kernel.org/"
 license=('GPL2')
@@ -65,7 +65,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0013-bootsplash.patch'
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
-            '981c586673853f4faa6975b3298d4c6dcbd7cfaf90b9dedd864ff25fbf8d0086'
+            'c90495bbfb21bef10ed8956a4a93f8c937f8825e45f07b78c85ce4c9fe9bc849'
             '72722d0ecb4f420a4c2de50e25db56150121df2631f53b97acf0674a37553d1a'
             '4480634eb4bd5f371de6d1eb85d9ce0270d266f494fb451a0843318c82fe9b7e'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
@@ -122,9 +122,6 @@ prepare() {
 
   # https://bugzilla.kernel.org/show_bug.cgi?id=199271
   patch -Np1 -i ../0002-Bluetooth-btusb-Apply-QCQ_ROME-setup-for-BTUSB_ATH30.patch
-
-  # https://bugzilla.kernel.org/show_bug.cgi?id=206329
-  patch -Np1 -i ../0003-iwlwifi-mvm-do-not-require-PHY_SKU-NVM-section-for-3168-devices.patch
 
   # Add support for temperature sensors on Family 17h (Ryzen) processors.
   patch -Np1 -i "${srcdir}/0001-zen-temp.patch"
