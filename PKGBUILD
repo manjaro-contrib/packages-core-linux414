@@ -1,4 +1,5 @@
 # Maintainer: Philip Müller <philm[at]manjaro[dot]org>
+# Maintainer: Bernhard Landauer <bernhard[at]manjaro[dot]org>
 # Maintainer: Helmut Stult <helmut[at]manjaro[dot]org>
 
 # Arch credits:
@@ -17,7 +18,7 @@ _aufs=20190902 # last version
 _bfq=v8r12
 _bfqdate=20171108
 _bfqdate2=20180404
-pkgver=4.14.191
+pkgver=4.14.192
 pkgrel=1
 arch=('x86_64')
 url="http://www.kernel.org/"
@@ -67,7 +68,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0013-bootsplash.patch'
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
-            '98fe6efb7f28cc8005bd39526a36d9251c7d6629e8ad64ad7c365cb69a490451'
+            '23a58929d399c32887d9d51d5aa69f9df946802cfd4866e9f443db64b55fe2ec'
             '6cec0eb2e6b9324f506994176a17082f52e55b02c5b43e122f4ed591df799574'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             'b2edb99103b054867ad7512e6b9fcb607aeda9888b357884386397d00980bc71'
