@@ -18,15 +18,21 @@ _aufs=20190902 # last version
 _bfq=v8r12
 _bfqdate=20171108
 _bfqdate2=20180404
-pkgver=4.14.198
+pkgver=4.14.199
 pkgrel=1
 arch=('x86_64')
 url="http://www.kernel.org/"
 license=('GPL2')
-makedepends=('xmlto' 'docbook-xsl' 'kmod' 'inetutils' 'bc' 'elfutils' 'git')
+makedepends=('bc'
+    'docbook-xsl'
+    'elfutils'
+    'git'
+    'inetutils'
+    'kmod'
+    'xmlto')
 options=('!strip')
 source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.xz"
-        "http://www.kernel.org/pub/linux/kernel/v4.x/patch-${pkgver}.xz"
+        "https://www.kernel.org/pub/linux/kernel/v4.x/patch-${pkgver}.xz"
         # the main kernel config files
         'config' 'config.aufs'
         # AUFS Patches
@@ -38,38 +44,38 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         'aufs4-standalone.patch'
         'tmpfs-idr.patch'
         'vfs-ino.patch'
-        #"0001-BFQ-${_bfq}-${_bfqdate}.patch::https://github.com/Algodev-github/bfq-mq/compare/d93d4ce...abdfb33.patch"
-        #"0002-BFQ-${_bfq}-${_bfqdate2}.patch::https://github.com/Algodev-github/bfq-mq/compare/6713f1c...1f77c17.patch"
-        0001-BFQ-${_bfq}-${_bfqdate}.patch
-        0002-BFQ-${_bfq}-${_bfqdate2}.patch
+        1301-BFQ-${_bfq}-${_bfqdate}.patch
+        1302-BFQ-${_bfq}-${_bfqdate2}.patch
         # ARCH Patches
-        0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
+        '0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch'
         # MANJARO Patches
-        '0001-drm-i915-edp-Only-use-the-alternate-fixed-mode-if-it.patch'
+        '0601-drm-i915-edp-Only-use-the-alternate-fixed-mode-if-it.patch'
         '0002-Bluetooth-btusb-Apply-QCQ_ROME-setup-for-BTUSB_ATH30.patch'
         #"prepatch-${_basekernel}.patch"
         # Zen temperature
-        '0001-zen-temp.patch'
-        '0002-zen-temp.patch'
-        '0003-zen-temp.patch'
+        '1101-zen-temp.patch'
+        '1102-zen-temp.patch'
+        '1103-zen-temp.patch'
         # Bootsplash
-        '0001-bootsplash.patch'
-        '0002-bootsplash.patch'
-        '0003-bootsplash.patch'
-        '0004-bootsplash.patch'
-        '0005-bootsplash.patch'
-        '0006-bootsplash.patch'
-        '0007-bootsplash.patch'
-        '0008-bootsplash.patch'
-        '0009-bootsplash.patch'
-        '0010-bootsplash.patch'
-        '0011-bootsplash.patch'
-        '0012-bootsplash.patch'
-        '0013-bootsplash.patch'
+        '0401-revert-fbcon-remove-now-unusued-softback_lines-cursor-argument.patch'
+        '0402-revert-fbcon-remove-soft-scrollback-code.patch'
+        '0501-bootsplash.patch'
+        '0502-bootsplash.patch'
+        '0503-bootsplash.patch'
+        '0504-bootsplash.patch'
+        '0505-bootsplash.patch'
+        '0506-bootsplash.patch'
+        '0507-bootsplash.patch'
+        '0508-bootsplash.patch'
+        '0509-bootsplash.patch'
+        '0510-bootsplash.patch'
+        '0511-bootsplash.patch'
+        '0512-bootsplash.patch'
+        '0513-bootsplash.patch'
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
-            '167352cc4b8fa11efe94d54599d4009e29da2d5f9673dfccdfd77f30b116b6e7'
-            '6cec0eb2e6b9324f506994176a17082f52e55b02c5b43e122f4ed591df799574'
+            '572653d156e67bf72a82d08c9fafecb16ee45b859419f2d4002c2b67e59734e4'
+            '1d25862d78298fa396c33413d8f7d9eae391fc09d3c48fe97eabcac6894da7c7'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             'b2edb99103b054867ad7512e6b9fcb607aeda9888b357884386397d00980bc71'
             'c0cb00f9cffa6eb195431d728c6f58c4b331e676c4edb52a965f64481277f99b'
@@ -87,6 +93,8 @@ sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
             'ee46e4c25b58d1dbd7db963382cf37aeae83dd0b4c13a59bdd11153dc324d8e8'
             'cd463af7193bcf864c42e95d804976a627ac11132886f25e04dfc2471c28bf6c'
             '70cee696fb4204ac7f787cef0742c50637e8bb7f68e2c7bca01aeefff32affc8'
+            '6381c2b4c9c93c742f2d165d2552f5fa80524b388c6ee7ba12a01965f6572725'
+            '05eea9e561a23ddf13853b3cd883a4718520984d699e1158039535094ec6bb82'
             'a504f6cf84094e08eaa3cc5b28440261797bf4f06f04993ee46a20628ff2b53c'
             'e096b127a5208f56d368d2cb938933454d7200d70c86b763aa22c38e0ddb8717'
             '8c1c880f2caa9c7ae43281a35410203887ea8eae750fe8d360d0c8bf80fcc6e0'
@@ -101,23 +109,17 @@ sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
             '60e295601e4fb33d9bf65f198c54c7eb07c0d1e91e2ad1e0dd6cd6e142cb266d'
             '035ea4b2a7621054f4560471f45336b981538a40172d8f17285910d4e0e0b3ef')
 prepare() {
-  #mv "${srcdir}/linux-${_git}" "${srcdir}/linux-${_basekernel}"
-  #mv "${srcdir}/linux-${_basekernel}-${_rc}" "${srcdir}/linux-${_basekernel}"
-  #mv "${srcdir}/linux-${pkgver}" "${srcdir}/linux-${_basekernel}"
   cd "${srcdir}/linux-${_basekernel}"
 
+  # add upstream patch
   msg "add upstream patch"
   patch -p1 -i "${srcdir}/patch-${pkgver}"
   chmod +x tools/objtool/sync-check.sh # GNU patch doesn't support git-style file mode
 
-  # add latest fixes from stable queue, if needed
-  # http://git.kernel.org/?p=linux/kernel/git/stable/stable-queue.git
-  # enable only if you have "gen-stable-queue-patch.sh" executed before
-  #patch -Np1 -i "${srcdir}/prepatch-${_basekernel}.patch"
 
   msg "drm i915 patch"
   # https://bugs.freedesktop.org/show_bug.cgi?id=103497
-  patch -Np1 -i "${srcdir}/0001-drm-i915-edp-Only-use-the-alternate-fixed-mode-if-it.patch"
+  patch -Np1 -i "${srcdir}/0601-drm-i915-edp-Only-use-the-alternate-fixed-mode-if-it.patch"
 
   msg "disable USER_NS for non-root users"
   patch -Np1 -i "${srcdir}/0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch"
@@ -127,26 +129,27 @@ prepare() {
   patch -Np1 -i "${srcdir}/0002-Bluetooth-btusb-Apply-QCQ_ROME-setup-for-BTUSB_ATH30.patch"
 
   msg "add support for temperature sensors on Family 17h (Ryzen) processors"
-  patch -Np1 -i "${srcdir}/0001-zen-temp.patch"
-  patch -Np1 -i "${srcdir}/0002-zen-temp.patch"
-  patch -Np1 -i "${srcdir}/0003-zen-temp.patch"
+  patch -Np1 -i "${srcdir}/1101-zen-temp.patch"
+  patch -Np1 -i "${srcdir}/1102-zen-temp.patch"
+  patch -Np1 -i "${srcdir}/1103-zen-temp.patch"
 
   msg "add bootsplash"
-  # http://lkml.iu.edu/hypermail/linux/kernel/1710.3/01542.html
-  patch -Np1 -i "${srcdir}/0001-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0002-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0003-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0004-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0005-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0006-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0007-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0008-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0009-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0010-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0011-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0012-bootsplash.patch"
+  patch -Np1 -i "${srcdir}/0401-revert-fbcon-remove-now-unusued-softback_lines-cursor-argument.patch"
+  patch -Np1 -i "${srcdir}/0402-revert-fbcon-remove-soft-scrollback-code.patch"
+  patch -Np1 -i "${srcdir}/0501-bootsplash.patch"
+  patch -Np1 -i "${srcdir}/0502-bootsplash.patch"
+  patch -Np1 -i "${srcdir}/0503-bootsplash.patch"
+  patch -Np1 -i "${srcdir}/0504-bootsplash.patch"
+  patch -Np1 -i "${srcdir}/0505-bootsplash.patch"
+  patch -Np1 -i "${srcdir}/0506-bootsplash.patch"
+  patch -Np1 -i "${srcdir}/0507-bootsplash.patch"
+  patch -Np1 -i "${srcdir}/0508-bootsplash.patch"
+  patch -Np1 -i "${srcdir}/0509-bootsplash.patch"
+  patch -Np1 -i "${srcdir}/0510-bootsplash.patch"
+  patch -Np1 -i "${srcdir}/0511-bootsplash.patch"
+  patch -Np1 -i "${srcdir}/0512-bootsplash.patch"
   # use git-apply to add binary files
-  git apply -p1 < "${srcdir}/0013-bootsplash.patch"
+  git apply -p1 < "${srcdir}/0513-bootsplash.patch"
 
   msg "add aufs4 support"
   patch -Np1 -i "${srcdir}/aufs4.14.73+-${_aufs}.patch"
@@ -163,10 +166,11 @@ prepare() {
   sed -i -e "s/SUBLEVEL = 0/SUBLEVEL = $(echo ${pkgver} | cut -d. -f3)/g" \
       -i -e "s|EXTRAVERSION = -rc8|EXTRAVERSION =|1" \
       -i -e "s|NAME = Fearless Coyote|NAME = Petit Gorille|g" \
-      "${srcdir}/0001-BFQ-${_bfq}-${_bfqdate}.patch"
-  patch -Np1 -i "${srcdir}/0001-BFQ-${_bfq}-${_bfqdate}.patch"
-  patch -Np1 -i "${srcdir}/0002-BFQ-${_bfq}-${_bfqdate2}.patch"
+      "${srcdir}/1301-BFQ-${_bfq}-${_bfqdate}.patch"
+  patch -Np1 -i "${srcdir}/1301-BFQ-${_bfq}-${_bfqdate}.patch"
+  patch -Np1 -i "${srcdir}/1302-BFQ-${_bfq}-${_bfqdate2}.patch"
 
+  msg2 "add config.aufs to config"
   cat "${srcdir}/config" > ./.config
 
   cat "${srcdir}/config.aufs" >> ./.config
@@ -267,10 +271,6 @@ package_linux414-headers() {
 
   install -Dt "${_builddir}/arch/${KARCH}" -m644 "arch/${KARCH}/Makefile"
   install -Dt "${_builddir}/arch/${KARCH}/kernel" -m644 "arch/${KARCH}/kernel/asm-offsets.s"
-
-  if [ "${CARCH}" = "i686" ]; then
-    install -Dt "${_builddir}/arch/${KARCH}" -m644 "arch/${KARCH}/Makefile_32.cpu"
-  fi
 
   cp -t "${_builddir}/arch/${KARCH}" -a "arch/${KARCH}/include"
 
