@@ -18,7 +18,7 @@ _aufs=20190902 # last version
 _bfq=v8r12
 _bfqdate=20171108
 _bfqdate2=20180404
-pkgver=4.14.228
+pkgver=4.14.229
 pkgrel=1
 arch=('x86_64')
 url="http://www.kernel.org/"
@@ -74,7 +74,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0513-bootsplash.patch'
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
-            'b9a4e1bc76145416311adfb4d7becbefe270e679258e5aa32b79221c737cf79d'
+            '285770b50a91bf2c39ee8022048992d82c022e8ae05c9b32a087d5159bdbce41'
             '43f184b8ac16f2e7aae97ae633e90e3961d776f9acc17ec1ccc3eeab7a704291'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             'b2edb99103b054867ad7512e6b9fcb607aeda9888b357884386397d00980bc71'
@@ -94,7 +94,7 @@ sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
             'cd463af7193bcf864c42e95d804976a627ac11132886f25e04dfc2471c28bf6c'
             '70cee696fb4204ac7f787cef0742c50637e8bb7f68e2c7bca01aeefff32affc8'
             '6381c2b4c9c93c742f2d165d2552f5fa80524b388c6ee7ba12a01965f6572725'
-            '05eea9e561a23ddf13853b3cd883a4718520984d699e1158039535094ec6bb82'
+            '77da1185db1f499b4749e0e9f3f613e8d5835bf372937c0e5edf76451ae67259'
             'a504f6cf84094e08eaa3cc5b28440261797bf4f06f04993ee46a20628ff2b53c'
             'e096b127a5208f56d368d2cb938933454d7200d70c86b763aa22c38e0ddb8717'
             '8c1c880f2caa9c7ae43281a35410203887ea8eae750fe8d360d0c8bf80fcc6e0'
@@ -134,8 +134,11 @@ prepare() {
   patch -Np1 -i "${srcdir}/1103-zen-temp.patch"
 
   msg "add bootsplash"
+  msg2 "401"
   patch -Np1 -i "${srcdir}/0401-revert-fbcon-remove-now-unusued-softback_lines-cursor-argument.patch"
+  msg2 "402"
   patch -Np1 -i "${srcdir}/0402-revert-fbcon-remove-soft-scrollback-code.patch"
+  msg2 "501"
   patch -Np1 -i "${srcdir}/0501-bootsplash.patch"
   patch -Np1 -i "${srcdir}/0502-bootsplash.patch"
   patch -Np1 -i "${srcdir}/0503-bootsplash.patch"
