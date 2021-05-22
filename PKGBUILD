@@ -18,8 +18,8 @@ _aufs=20190902 # last version
 _bfq=v8r12
 _bfqdate=20171108
 _bfqdate2=20180404
-pkgver=4.14.232
-pkgrel=2
+pkgver=4.14.233
+pkgrel=1
 arch=('x86_64')
 url="http://www.kernel.org/"
 license=('GPL2')
@@ -74,7 +74,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0513-bootsplash.patch'
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
-            'be04aeed2f8ec3ba339bfccb54070feaff316250140d1befb48ed669e062b81d'
+            '2eb03add834d6dfd10f411d692f3a60f16a454b87e0e0cab5c39bba5ee141903'
             '214dfbc7b96622ed155195bc1baf3262e8640647e02caa0f3130805decffa2d5'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             'b2edb99103b054867ad7512e6b9fcb607aeda9888b357884386397d00980bc71'
