@@ -6,9 +6,6 @@
 # Tobias Powalowski <tpowa@archlinux.org>
 # Thomas Baechler <thomas@archlinux.org>
 
-# Cloud Server
-_server=cpx51
-
 pkgbase=linux414
 pkgname=('linux414' 'linux414-headers')
 _kernelname=-MANJARO
