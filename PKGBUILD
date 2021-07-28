@@ -1,5 +1,4 @@
 # Maintainer: Philip Müller <philm[at]manjaro[dot]org>
-# Maintainer: Bernhard Landauer <bernhard[at]manjaro[dot]org>
 # Maintainer: Helmut Stult <helmut[at]manjaro[dot]org>
 
 # Arch credits:
@@ -15,7 +14,7 @@ _aufs=20190902 # last version
 _bfq=v8r12
 _bfqdate=20171108
 _bfqdate2=20180404
-pkgver=4.14.240
+pkgver=4.14.241
 pkgrel=1
 arch=('x86_64')
 url="https://www.kernel.org/"
@@ -76,7 +75,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0513-bootsplash.patch'
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
-            'eab684f4aa5ed74962d7de0ab9676cd76e256728fbdfc8bd25c7d25bfa0dfb55'
+            'e731bfdc319edefa24387a5f3c6e3623a5a06b1f828247b93518f284040e9e03'
             'aacb8089336ff9942196f1c46345564a741371975aab738b2adff6529d3a1e24'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             'b2edb99103b054867ad7512e6b9fcb607aeda9888b357884386397d00980bc71'
@@ -111,74 +110,74 @@ sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
             '60e295601e4fb33d9bf65f198c54c7eb07c0d1e91e2ad1e0dd6cd6e142cb266d'
             '035ea4b2a7621054f4560471f45336b981538a40172d8f17285910d4e0e0b3ef')
 prepare() {
-  cd "${srcdir}/linux-${_basekernel}"
+  cd "linux-${_basekernel}"
 
   # add upstream patch
   msg "add upstream patch"
-  patch -p1 -i "${srcdir}/patch-${pkgver}"
+  patch -p1 -i "../patch-${pkgver}"
   chmod +x tools/objtool/sync-check.sh # GNU patch doesn't support git-style file mode
 
 
   msg "drm i915 patch"
   # https://bugs.freedesktop.org/show_bug.cgi?id=103497
-  patch -Np1 -i "${srcdir}/0601-drm-i915-edp-Only-use-the-alternate-fixed-mode-if-it.patch"
+  patch -Np1 -i "../0601-drm-i915-edp-Only-use-the-alternate-fixed-mode-if-it.patch"
 
   msg "disable USER_NS for non-root users"
-  patch -Np1 -i "${srcdir}/0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch"
+  patch -Np1 -i "../0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch"
 
   msg "BTUSB_ATH30 patch"
   # https://bugzilla.kernel.org/show_bug.cgi?id=199271
-  patch -Np1 -i "${srcdir}/0002-Bluetooth-btusb-Apply-QCQ_ROME-setup-for-BTUSB_ATH30.patch"
+  patch -Np1 -i "../0002-Bluetooth-btusb-Apply-QCQ_ROME-setup-for-BTUSB_ATH30.patch"
 
   msg "add support for temperature sensors on Family 17h (Ryzen) processors"
-  patch -Np1 -i "${srcdir}/1101-zen-temp.patch"
-  patch -Np1 -i "${srcdir}/1102-zen-temp.patch"
-  patch -Np1 -i "${srcdir}/1103-zen-temp.patch"
+  patch -Np1 -i "../1101-zen-temp.patch"
+  patch -Np1 -i "../1102-zen-temp.patch"
+  patch -Np1 -i "../1103-zen-temp.patch"
 
   msg "add bootsplash"
   msg2 "401"
-  patch -Np1 -i "${srcdir}/0401-revert-fbcon-remove-now-unusued-softback_lines-cursor-argument.patch"
+  patch -Np1 -i "../0401-revert-fbcon-remove-now-unusued-softback_lines-cursor-argument.patch"
   msg2 "402"
-  patch -Np1 -i "${srcdir}/0402-revert-fbcon-remove-soft-scrollback-code.patch"
+  patch -Np1 -i "../0402-revert-fbcon-remove-soft-scrollback-code.patch"
   msg2 "501"
-  patch -Np1 -i "${srcdir}/0501-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0502-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0503-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0504-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0505-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0506-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0507-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0508-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0509-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0510-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0511-bootsplash.patch"
-  patch -Np1 -i "${srcdir}/0512-bootsplash.patch"
+  patch -Np1 -i "../0501-bootsplash.patch"
+  patch -Np1 -i "../0502-bootsplash.patch"
+  patch -Np1 -i "../0503-bootsplash.patch"
+  patch -Np1 -i "../0504-bootsplash.patch"
+  patch -Np1 -i "../0505-bootsplash.patch"
+  patch -Np1 -i "../0506-bootsplash.patch"
+  patch -Np1 -i "../0507-bootsplash.patch"
+  patch -Np1 -i "../0508-bootsplash.patch"
+  patch -Np1 -i "../0509-bootsplash.patch"
+  patch -Np1 -i "../0510-bootsplash.patch"
+  patch -Np1 -i "../0511-bootsplash.patch"
+  patch -Np1 -i "../0512-bootsplash.patch"
   # use git-apply to add binary files
-  git apply -p1 < "${srcdir}/0513-bootsplash.patch"
+  git apply -p1 < "../0513-bootsplash.patch"
 
   msg "add aufs4 support"
-  patch -Np1 -i "${srcdir}/aufs4.14.73+-${_aufs}.patch"
-  patch -Np1 -i "${srcdir}/aufs4-base.patch"
-  patch -Np1 -i "${srcdir}/aufs4-kbuild.patch"
-  patch -Np1 -i "${srcdir}/aufs4-loopback.patch"
-  patch -Np1 -i "${srcdir}/aufs4-mmap.patch"
-  patch -Np1 -i "${srcdir}/aufs4-standalone.patch"
-  patch -Np1 -i "${srcdir}/tmpfs-idr.patch"
-  patch -Np1 -i "${srcdir}/vfs-ino.patch"
+  patch -Np1 -i "../aufs4.14.73+-${_aufs}.patch"
+  patch -Np1 -i "../aufs4-base.patch"
+  patch -Np1 -i "../aufs4-kbuild.patch"
+  patch -Np1 -i "../aufs4-loopback.patch"
+  patch -Np1 -i "../aufs4-mmap.patch"
+  patch -Np1 -i "../aufs4-standalone.patch"
+  patch -Np1 -i "../tmpfs-idr.patch"
+  patch -Np1 -i "../vfs-ino.patch"
 
   msg "add BFQ scheduler"
   msg "Fix naming schema in BFQ-MQ patch"
   sed -i -e "s/SUBLEVEL = 0/SUBLEVEL = $(echo ${pkgver} | cut -d. -f3)/g" \
       -i -e "s|EXTRAVERSION = -rc8|EXTRAVERSION =|1" \
       -i -e "s|NAME = Fearless Coyote|NAME = Petit Gorille|g" \
-      "${srcdir}/1301-BFQ-${_bfq}-${_bfqdate}.patch"
-  patch -Np1 -i "${srcdir}/1301-BFQ-${_bfq}-${_bfqdate}.patch"
-  patch -Np1 -i "${srcdir}/1302-BFQ-${_bfq}-${_bfqdate2}.patch"
+      "../1301-BFQ-${_bfq}-${_bfqdate}.patch"
+  patch -Np1 -i "../1301-BFQ-${_bfq}-${_bfqdate}.patch"
+  patch -Np1 -i "../1302-BFQ-${_bfq}-${_bfqdate2}.patch"
 
   msg2 "add config.aufs to config"
-  cat "${srcdir}/config" > ./.config
+  cat "../config" > ./.config
 
-  cat "${srcdir}/config.aufs" >> ./.config
+  cat "../config.aufs" >> ./.config
 
   if [ "${_kernelname}" != "" ]; then
     sed -i "s|CONFIG_LOCALVERSION=.*|CONFIG_LOCALVERSION=\"${_kernelname}\"|g" ./.config
@@ -195,20 +194,12 @@ prepare() {
   msg "get kernel version"
   make prepare
 
-  # load configuration
-  # Configure the kernel. Replace the line below with one of your choice.
-  #make menuconfig # CLI menu for configuration
-  #make nconfig # new CLI menu for configuration
-  #make xconfig # X-based configuration
-  #make oldconfig # using old config from previous kernel version
-  # ... or manually edit .config
-
   msg "rewrite configuration"
   yes "" | make config >/dev/null
 }
 
 build() {
-  cd "${srcdir}/linux-${_basekernel}"
+  cd "linux-${_basekernel}"
 
   msg "build"
   make ${MAKEFLAGS} LOCALVERSION= bzImage modules
@@ -221,7 +212,7 @@ package_linux414() {
   provides=("linux=${pkgver}")
   backup=("etc/mkinitcpio.d/${pkgbase}.preset")
 
-  cd "${srcdir}/linux-${_basekernel}"
+  cd "linux-${_basekernel}"
 
   # get kernel version
   _kernver="$(make LOCALVERSION= kernelrelease)"
@@ -260,7 +251,7 @@ package_linux414-headers() {
   depends=('gawk' 'python' 'libelf' 'pahole')
   provides=("linux-headers=$pkgver")
 
-  cd "${srcdir}/linux-${_basekernel}"
+  cd "linux-${_basekernel}"
   local _builddir="${pkgdir}/usr/lib/modules/${_kernver}/build"
 
   install -Dt "${_builddir}" -m644 Makefile .config Module.symvers
