@@ -51,7 +51,6 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch'
         # MANJARO Patches
         '0601-drm-i915-edp-Only-use-the-alternate-fixed-mode-if-it.patch'
-        '0002-Bluetooth-btusb-Apply-QCQ_ROME-setup-for-BTUSB_ATH30.patch'
         #"prepatch-${_basekernel}.patch"
         # Zen temperature
         '1101-zen-temp.patch'
@@ -90,7 +89,6 @@ sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
             'f51c1b8709bf9f0e642ebd12d48ee1ac41047902a87cf6a783ca794cfa5142dc'
             '37b86ca3de148a34258e3176dbf41488d9dbd19e93adbd22a062b3c41332ce85'
             'c08d12c699398ef88b764be1837b9ee11f2efd3188bd1bf4e8f85dfbeee58148'
-            '61abfab9093bdfec4edda3586fd05afe2f488a92ca99cff51c36b359acdcc815'
             'ee46e4c25b58d1dbd7db963382cf37aeae83dd0b4c13a59bdd11153dc324d8e8'
             'cd463af7193bcf864c42e95d804976a627ac11132886f25e04dfc2471c28bf6c'
             '70cee696fb4204ac7f787cef0742c50637e8bb7f68e2c7bca01aeefff32affc8'
@@ -124,10 +122,6 @@ prepare() {
 
   msg "disable USER_NS for non-root users"
   patch -Np1 -i "../0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch"
-
-  msg "BTUSB_ATH30 patch"
-  # https://bugzilla.kernel.org/show_bug.cgi?id=199271
-  patch -Np1 -i "../0002-Bluetooth-btusb-Apply-QCQ_ROME-setup-for-BTUSB_ATH30.patch"
 
   msg "add support for temperature sensors on Family 17h (Ryzen) processors"
   patch -Np1 -i "../1101-zen-temp.patch"
