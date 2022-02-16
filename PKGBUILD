@@ -35,7 +35,7 @@ options=('!strip')
 source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.xz"
         "https://www.kernel.org/pub/linux/kernel/v4.x/patch-${pkgver}.xz"
         # the main kernel config files
-        'config' 'config.aufs'
+        'config'
         # AUFS Patches
         "aufs4.14.73+-${_aufs}.patch"
         'aufs4-base.patch'
@@ -75,8 +75,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
             '79b83a8847a20eb522095f8adf7361702ecc754fa664cb442de00c83643fe98f'
-            'aacb8089336ff9942196f1c46345564a741371975aab738b2adff6529d3a1e24'
-            'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
+            '34a6093298a582c739dbd86654a5b3ea5b0c2c0bf5223dc0b18818abd4152a29'
             'b2edb99103b054867ad7512e6b9fcb607aeda9888b357884386397d00980bc71'
             'c0cb00f9cffa6eb195431d728c6f58c4b331e676c4edb52a965f64481277f99b'
             '3bfefe82b086d790a4f376356a9cddbec7a6aa998fab07bb46e708d2f80fb57a'
@@ -114,7 +113,6 @@ prepare() {
   msg "add upstream patch"
   patch -p1 -i "../patch-${pkgver}"
   chmod +x tools/objtool/sync-check.sh # GNU patch doesn't support git-style file mode
-
 
   msg "drm i915 patch"
   # https://bugs.freedesktop.org/show_bug.cgi?id=103497
@@ -168,10 +166,7 @@ prepare() {
   patch -Np1 -i "../1301-BFQ-${_bfq}-${_bfqdate}.patch"
   patch -Np1 -i "../1302-BFQ-${_bfq}-${_bfqdate2}.patch"
 
-  msg2 "add config.aufs to config"
   cat "../config" > ./.config
-
-  cat "../config.aufs" >> ./.config
 
   if [ "${_kernelname}" != "" ]; then
     sed -i "s|CONFIG_LOCALVERSION=.*|CONFIG_LOCALVERSION=\"${_kernelname}\"|g" ./.config
