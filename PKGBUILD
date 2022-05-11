@@ -15,7 +15,7 @@ _bfq=v8r12
 _bfqdate=20171108
 _bfqdate2=20180404
 pkgver=4.14.277
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=('GPL2')
@@ -75,7 +75,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
             '9b17bada9adc011388c6e9843aacb9aecadd107df8c5e85531fe89bb95b86b8d'
-            '34a6093298a582c739dbd86654a5b3ea5b0c2c0bf5223dc0b18818abd4152a29'
+            '326d6fe208e7aeafd667cad2b88e1e6b6dd7601f754de65ebe31e4774215b71e'
             'b2edb99103b054867ad7512e6b9fcb607aeda9888b357884386397d00980bc71'
             'c0cb00f9cffa6eb195431d728c6f58c4b331e676c4edb52a965f64481277f99b'
             '3bfefe82b086d790a4f376356a9cddbec7a6aa998fab07bb46e708d2f80fb57a'
