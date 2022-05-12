@@ -75,7 +75,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
 )
 sha256sums=('f81d59477e90a130857ce18dc02f4fbe5725854911db1e7ba770c7cd350f96a7'
             'a5cff69aa4d474b433eca97a1d3686be745ac34d87f4e04c881af71b1837548d'
-            '326d6fe208e7aeafd667cad2b88e1e6b6dd7601f754de65ebe31e4774215b71e'
+            'b98465aa74743756b25f019657d3a747d5aa350fe7420784193c4ca53b6df9bf'
             'b2edb99103b054867ad7512e6b9fcb607aeda9888b357884386397d00980bc71'
             'c0cb00f9cffa6eb195431d728c6f58c4b331e676c4edb52a965f64481277f99b'
             '3bfefe82b086d790a4f376356a9cddbec7a6aa998fab07bb46e708d2f80fb57a'
